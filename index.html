@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE — AI Career Explorer</title>
+<style>
+:root{--navy:#14233b;--blue:#3567dc;--violet:#7556d8;--teal:#0d9488;--ink:#182338;--muted:#66748a;--line:#e4eaf3;--bg:#f4f7fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(115deg,#14233b,#263f71 60%,#5946a5);color:#fff;padding:22px max(22px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:21px;font-weight:850;letter-spacing:.4px}.brand span{color:#a9c5ff}.tag{font-size:12px;color:#d6e1ff;border:1px solid #ffffff40;border-radius:99px;padding:7px 11px}
+main{max-width:1120px;margin:28px auto;padding:0 20px 50px}.hero{padding:25px 0 22px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:10px 0 12px;color:var(--navy)}.hero p{color:var(--muted);max-width:720px;line-height:1.65;margin:0}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 28px #20365b0a}
+h2{font-size:19px;margin:0 0 5px;color:var(--navy)}.sub{font-size:13px;color:var(--muted);margin:0 0 17px;line-height:1.5}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 7px}input,select{width:100%;padding:11px 12px;border:1px solid #ccd6e5;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.skills{display:flex;flex-wrap:wrap;gap:8px}.skill{border:1px solid var(--line);border-radius:99px;padding:8px 11px;font-size:12px;cursor:pointer;user-select:none;background:#fff}.skill input{display:none}.skill:has(input:checked){background:#edf3ff;border-color:#7d9ce9;color:#244da8;font-weight:800}
+.btn{background:linear-gradient(100deg,var(--blue),var(--violet));color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer;margin-top:19px;width:100%;font-size:14px}.btn:hover{filter:brightness(.96)}
+.placeholder{border:1px dashed #cbd6e5;border-radius:13px;padding:24px;text-align:center;color:var(--muted);line-height:1.55;background:#fbfcff}.placeholder strong{color:var(--navy);display:block;margin-bottom:5px}
+.results{display:none}.result-card{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fff}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.result-top h3{margin:0;font-size:16px;color:var(--navy)}.score{font-size:12px;background:#edf3ff;color:#244da8;border-radius:99px;padding:6px 9px;font-weight:800;white-space:nowrap}.result-card p{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:11px;padding:5px 8px;border-radius:99px;background:#f0f4fa;color:#42536d}.roadmap{padding-left:19px;margin:10px 0}.roadmap li{margin:8px 0;font-size:13px;color:#43516a;line-height:1.4}
+.note{margin-top:16px;background:#fff8e8;border:1px solid #f2dfb6;border-radius:11px;padding:12px;font-size:12px;color:#76551d;line-height:1.5}
+footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:#778398;font-size:12px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}header{padding:18px 20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ACE <span> / AI Career Explorer</span></div><div class="tag">Student Career Discovery Demo</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Discover your direction</div><h1>Turn your interests into a<br>practical career roadmap.</h1><p>Share your education, interests and current skills. ACE will suggest career paths, highlight skills to develop and outline useful next steps.</p></section>
+<div class="layout">
+<section class="card">
+<h2>Build your student profile</h2><p class="sub">Complete the short profile to generate your career exploration report.</p>
+<form id="profile">
+<label for="education">Current education</label>
+<select id="education" required><option value="">Select education</option><option>B.Tech / BE</option><option>BCA / MCA</option><option>B.Sc / M.Sc</option><option>Diploma</option><option>Other undergraduate programme</option></select>
+<label for="year">Current year</label>
+<select id="year" required><option value="">Select year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>Final year</option><option>Graduate</option></select>
+<label for="goal">What kind of work interests you most?</label>
+<select id="goal" required><option value="">Choose an interest</option><option value="quality">Testing software and finding issues</option><option value="software">Building websites and applications</option><option value="data">Working with data and insights</option><option value="ai">Artificial intelligence and intelligent systems</option><option value="security">Protecting systems and information</option><option value="design">Designing useful digital experiences</option><option value="business">Understanding business needs and processes</option></select>
+<label for="level">Your current coding level</label>
+<select id="level" required><option value="">Select level</option><option value="beginner">Beginner</option><option value="basic">Basic — know fundamentals</option><option value="intermediate">Intermediate — can build small projects</option></select>
+<label>Skills you already know</label>
+<div class="skills" id="skills">
+<label class="skill"><input type="checkbox" value="Python">Python</label>
+<label class="skill"><input type="checkbox" value="JavaScript">JavaScript</label>
+<label class="skill"><input type="checkbox" value="SQL">SQL</label>
+<label class="skill"><input type="checkbox" value="HTML/CSS">HTML/CSS</label>
+<label class="skill"><input type="checkbox" value="Communication">Communication</label>
+<label class="skill"><input type="checkbox" value="Problem-solving">Problem-solving</label>
+<label class="skill"><input type="checkbox" value="Data analysis">Data analysis</label>
+<label class="skill"><input type="checkbox" value="AI tools">AI tools</label>
+<label class="skill"><input type="checkbox" value="UI/UX">UI/UX</label>
+</div>
+<button class="btn" type="submit">Explore my career paths →</button>
+</form>
+</section>
+<section class="card">
+<div id="empty" class="placeholder"><strong>Your career exploration report will appear here.</strong>Complete your profile and select “Explore my career paths” to see suggested directions, skill gaps and learning steps.</div>
+<div id="results" class="results">
+<div class="eyebrow">Your exploration report</div><h2 id="welcome">Recommended career paths</h2><p class="sub">These are starting points for exploration, not a definitive assessment.</p>
+<div id="recommendations"></div>
+<h2 style="margin-top:20px">Suggested next steps</h2><ol class="roadmap" id="steps"></ol>
+<div class="note">ACE demo note: Recommendations currently use transparent, rule-based matching. No live Claude/Gemini API is connected in this version. Discuss options with mentors and validate career information independently.</div>
+</div>
+</section>
+</div>
+</main>
+<footer>ACE — AI Career Explorer · Portfolio MVP · Built for learning and career exploration</footer>
+<script>
+const careers=[
+ {id:"quality",name:"QA Automation Engineer",desc:"Checks software quality by designing test scenarios and automating browser or API tests.",match:["Python","JavaScript","Problem-solving","SQL"],learn:["Software testing fundamentals","Python or JavaScript programming","Playwright or Selenium browser automation","API testing with Postman","Test reporting and debugging"],project:"Build a browser and API test suite for a demo web application."},
+ {id:"software",name:"Software Developer",desc:"Designs, builds and maintains websites, applications and software services.",match:["Python","JavaScript","HTML/CSS","SQL","Problem-solving"],learn:["Programming fundamentals","Data structures and algorithms","Frontend or backend development","REST API design","Git and project deployment"],project:"Build and deploy a small full-stack application."},
+ {id:"data",name:"Data Analyst",desc:"Uses data, queries and visualisations to answer business questions and explain trends.",match:["SQL","Data analysis","Python","Problem-solving"],learn:["Spreadsheets and data cleaning","SQL queries and joins","Python with Pandas","Data visualisation","Communicating insights"],project:"Analyse a public dataset and publish a dashboard with findings."},
+ {id:"ai",name:"AI / ML Engineer",desc:"Works with data, models and software systems to build AI-enabled applications.",match:["Python","SQL","Problem-solving","AI tools"],learn:["Python programming","Statistics and linear algebra basics","Data handling","Machine-learning fundamentals","Model evaluation and AI application development"],project:"Build a small AI-assisted application and document its evaluation."},
+ {id:"security",name:"Cybersecurity Analyst",desc:"Helps identify security risks, monitor systems and improve protection of applications and data.",match:["Python","Problem-solving","SQL"],learn:["Networking fundamentals","Operating-system basics","Security principles","Log and vulnerability analysis","Safe security labs"],project:"Complete a beginner security lab and document findings responsibly."},
+ {id:"design",name:"UI/UX Designer",desc:"Researches user needs and designs clear, accessible and useful digital experiences.",match:["UI/UX","Communication","Problem-solving","HTML/CSS"],learn:["User research","Information architecture","Wireframing","Prototyping","Usability testing"],project:"Redesign a student-facing website and run usability checks."},
+ {id:"business",name:"Business Analyst",desc:"Connects business needs with technology by documenting requirements and analysing workflows.",match:["Communication","Problem-solving","Data analysis","SQL"],learn:["Requirement gathering","Process mapping","Excel and SQL basics","User stories and acceptance criteria","Stakeholder communication"],project:"Document requirements and acceptance criteria for a simple app."}
+];
+const goalMap={quality:["quality","software"],software:["software","quality"],data:["data","business"],ai:["ai","software"],security:["security","quality"],design:["design","business"],business:["business","data"]};
+document.querySelector("#profile").addEventListener("submit",e=>{
+ e.preventDefault();
+ const goal=document.querySelector("#goal").value, level=document.querySelector("#level").value;
+ const picked=[...document.querySelectorAll("#skills input:checked")].map(x=>x.value);
+ const wanted=goalMap[goal]||[goal];
+ const ranked=careers.map(c=>{
+   let score=(wanted.includes(c.id)?5:0)+c.match.filter(s=>picked.includes(s)).length*2;
+   if(level==="intermediate"&&["software","ai","quality"].includes(c.id)) score+=1;
+   return {...c,score,matched:c.match.filter(s=>picked.includes(s)),gaps:c.match.filter(s=>!picked.includes(s))};
+ }).sort((a,b)=>b.score-a.score).slice(0,3);
+ document.querySelector("#empty").style.display="none";
+ document.querySelector("#results").style.display="block";
+ document.querySelector("#welcome").textContent="Career paths to explore";
+ const box=document.querySelector("#recommendations");box.innerHTML="";
+ ranked.forEach((c,i)=>{
+   const el=document.createElement("article");el.className="result-card";
+   const matched=c.matched.length?c.matched.join(", "):"No selected matching skills yet";
+   const gaps=c.gaps.length?c.gaps.join(", "):"Continue strengthening your current skills";
+   el.innerHTML=`<div class="result-top"><h3>${i+1}. ${c.name}</h3><span class="score">Match points: ${c.score}</span></div><p>${c.desc}</p><p><b>Skills you selected:</b> ${matched}</p><p><b>Skills to explore:</b> ${gaps}</p><div class="chips"><span class="chip">Project idea: ${c.project}</span></div>`;
+   box.appendChild(el);
+ });
+ const primary=ranked[0];
+ const steps=document.querySelector("#steps");steps.innerHTML="";
+ const roadmap=primary.learn.slice();
+ roadmap.forEach(s=>{const li=document.createElement("li");li.textContent=s;steps.appendChild(li)});
+});
+</script>
+</body></html>
